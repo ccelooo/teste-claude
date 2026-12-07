@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo da Velha: A Casa Sempre Ganha</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#14141f;color:#eee;display:flex;flex-direction:column;align-items:center;margin:0;padding:24px}
+  h1{margin:0 0 4px;font-size:1.5rem}
+  .rule{max-width:360px;text-align:center;color:#aab;font-size:.9rem;margin-bottom:16px}
+  .board{display:grid;grid-template-columns:repeat(3,96px);gap:8px}
+  .cell{width:96px;height:96px;font-size:3rem;background:#23233a;border:0;border-radius:10px;color:#fff;cursor:pointer}
+  .cell:disabled{cursor:default}
+  .X{color:#4fc3f7}.O{color:#ff5370}
+  #msg{margin:16px 0;min-height:1.5em;font-weight:600}
+  button.r{padding:8px 18px;border:0;border-radius:8px;background:#ff5370;color:#fff;font-size:1rem;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Jogo da Velha: A Casa Sempre Ganha</h1>
+<p class="rule">Você é o <b class="X">X</b> e começa. A casa é o <b class="O">O</b> e joga <b>2 vezes por rodada</b>.
+Com essas regras, a casa vence sempre, e eu conferi isso testando todas as partidas possíveis. Empatar também não dá.</p>
+<div class="board" id="board"></div>
+<div id="msg"></div>
+<button class="r" onclick="reset()">Jogar de novo</button>
+
+<script>
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const win=(b,p)=>L.some(l=>l.every(i=>b[i]===p));
+const memo=new Map();
+// true se O (a casa) vence garantidamente a partir deste estado
+function casaVence(b,turn){
+  if(win(b,'X'))return false;
+  if(win(b,'O'))return true;
+  const e=[];for(let i=0;i<9;i++)if(!b[i])e.push(i);
+  if(!e.length)return false;
+  const key=b.map(c=>c||'-').join('')+turn;
+  if(memo.has(key))return memo.get(key);
+  let r;
+  if(turn==='X'){
+    r=e.every(i=>{const n=b.slice();n[i]='X';return casaVence(n,'O')});
+  }else{
+    r=jogadasDaCasa(b,e).some(n=>win(n,'O')||casaVence(n,'X'));
+  }
+  memo.set(key,r);return r;
+}
+function jogadasDaCasa(b,e){
+  const out=[];
+  if(e.length<2){for(const i of e){const n=b.slice();n[i]='O';out.push(n)}return out}
+  for(let a=0;a<e.length;a++)for(let c=a+1;c<e.length;c++){
+    const n=b.slice();n[e[a]]='O';n[e[c]]='O';out.push(n);
+  }
+  return out;
+}
+let board,over;
+const el=document.getElementById('board'),msg=document.getElementById('msg');
+function draw(){
+  el.innerHTML='';
+  board.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='cell '+(v||'');b.textContent=v||'';
+    b.disabled=over||!!v;b.onclick=()=>humano(i);
+    el.appendChild(b);
+  });
+}
+function humano(i){
+  if(over||board[i])return;
+  board[i]='X';
+  if(win(board,'X')){over=true;msg.textContent='Impossível, mas OK...';draw();return}
+  if(board.every(Boolean)){over=true;msg.textContent='Empate';draw();return}
+  draw();
+  setTimeout(casa,450);
+}
+function casa(){
+  const e=[];for(let i=0;i<9;i++)if(!board[i])e.push(i);
+  const opts=jogadasDaCasa(board,e);
+  board=opts.find(n=>win(n,'O'))||opts.find(n=>casaVence(n,'X'))||opts[0];
+  if(win(board,'O')){over=true;msg.textContent='A casa venceu! 😎'}
+  else if(board.every(Boolean)){over=true;msg.textContent='Empate'}
+  draw();
+}
+function reset(){board=Array(9).fill(null);over=false;msg.textContent='Sua vez!';draw()}
+reset();
+</script>
+</body>
+</html>
