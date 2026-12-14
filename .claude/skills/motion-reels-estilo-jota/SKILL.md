@@ -49,3 +49,6 @@ Baseado no estudo em `referencias/motions-maquina-de-reels/ESTUDO.md` (21 motion
 ## Áudio por beat
 - Entrada de texto: tick/pop leve (−18 dB) | troca de cena: whoosh 300-500ms + impacto grave (−8 dB) | flash de cor: boom/riser curto | ícone surgindo: pop | clique do cursor: click | contador: ticks rápidos | palavra-chave final: hit + shimmer.
 - Música contínua sem silêncio, com fade de ~0,5-1s no fim. Densidade: 0,5-1 SFX/s em vídeos dinâmicos, 0,1-0,2/s em estilo limpo/elegante.
+
+## Template pronto
+`referencias/motions-maquina-de-reels/teste-pulso/` contém um motion completo (HTML+GSAP, `render.js`, `audio.py`) feito com esta skill. Copie e adapte: textos, cores (`--L`, `--P`, `--P2`) e os tempos da timeline; regere os SFX em `audio.py` com os mesmos tempos. Dicas aprendidas: celular em fundo escuro precisa de borda clara/glow (senão some); lista ao lado do celular ≤20px e <250px de largura; sublinhado de palavra-destaque fica ABAIXO da linha base (nunca cruzando o texto); render ≈1,5 frames/s em 1080x1920 (rode em background).

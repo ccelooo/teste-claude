@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+:root{--L:#C6F432;--P:#1B1233;--P2:#6C4DFF;--W:#F7F7FA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:M,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.ctr{position:absolute;left:0;width:540px;text-align:center}
+.ln{font-weight:800;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;will-change:transform,filter,opacity}
+.hl{color:var(--L)}
+.dark .hl2{color:var(--P2)}
+#D .phone,#A .phone{border-color:#2a1f52;box-shadow:0 0 0 2px #6a58b8,0 0 40px rgba(108,77,255,.35),0 30px 50px rgba(0,0,0,.5)}
+/* phone */
+.phone{position:absolute;border-radius:38px;background:#0b0818;border:8px solid #0b0818;box-shadow:0 30px 50px rgba(20,10,50,.35),0 0 0 2px #3a3055 inset}
+.screen{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#fff}
+.notch{position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:12px;background:#0b0818;z-index:5}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(rgba(27,18,51,.35),transparent 70%)}
+/* UI cards */
+.ui{position:absolute;inset:0;padding:40px 14px 70px;opacity:0}
+.ui h4{font-size:15px;font-weight:800;color:var(--P);margin-bottom:10px}
+.bar{height:9px;border-radius:5px;background:#e6e3ef}
+.row{display:flex;align-items:center;gap:10px;background:#f4f2fa;border-radius:14px;padding:10px;margin-bottom:9px}
+.dotf{width:38px;height:38px;border-radius:50%;flex:none}
+.btn{position:absolute;left:14px;right:14px;bottom:14px;height:40px;border-radius:20px;background:var(--P);color:var(--L);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.chip{position:absolute;border-radius:28%;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 26px rgba(27,18,51,.28),inset 0 3px 0 rgba(255,255,255,.35)}
+.chip svg{width:56%;height:56%}
+.i3d{font-weight:800;color:var(--L);-webkit-text-stroke:7px #fff;paint-order:stroke fill;letter-spacing:-.01em;
+ text-shadow:0 3px 0 #5b3fd1,0 6px 0 #5b3fd1,0 9px 0 #4a31b8,0 12px 0 #4a31b8,0 15px 0 #3a2594,0 22px 24px rgba(0,0,0,.55)}
+</style></head><body>
+<div id="stage">
+
+<!-- D : cenas 7 e 8 (escuro) -->
+<div class="scene" id="D" style="background:var(--P);z-index:0">
+  <div class="abs" id="dparts" style="inset:0"></div>
+  <div class="abs" id="cam" style="inset:0;transform-origin:50% 50%">
+    <div class="ctr" id="d_t1" style="top:128px;font-size:40px;color:#fff"></div>
+    <div id="d_phoneW" class="abs" style="left:150px;top:300px;width:240px;height:500px">
+      <div class="shadow" style="left:20px;right:20px;bottom:-34px;height:30px"></div>
+      <div class="fl" id="d_fl" style="position:absolute;inset:0">
+        <div class="phone" style="inset:0"><div class="notch"></div>
+          <div class="screen" id="d_screen" style="background:#fff">
+            <div class="abs" style="left:0;right:0;top:120px;text-align:center" id="d_ok">
+              <div id="d_chk" style="width:84px;height:84px;border-radius:50%;background:var(--L);margin:0 auto 18px;display:flex;align-items:center;justify-content:center">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1B1233" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <div style="font-weight:800;font-size:19px;color:var(--P)">Pedido confirmado!</div>
+              <div style="font-weight:500;font-size:12px;color:#6b6585;margin-top:6px">Marmita fit · chega em 15 min</div>
+              <div style="margin:22px 22px 0;height:8px;border-radius:5px;background:#e6e3ef;overflow:hidden"><div id="d_prog" style="height:100%;width:0;background:var(--L)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ctr" id="d_t2" style="top:330px;font-size:50px;color:#fff"></div>
+    <div class="ctr" id="d_t3" style="top:470px"></div>
+  </div>
+</div>
+
+<!-- A : cenas 1 e 2 -->
+<div class="scene" id="A" style="background:var(--P);z-index:1">
+  <div class="abs" id="aparts" style="inset:0"></div>
+  <div class="abs" id="clockW" style="left:120px;top:260px;width:300px;height:300px;opacity:0">
+    <svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="138" fill="none" stroke="#C6F432" stroke-width="5" opacity=".5"/>
+      <g stroke="#C6F432" stroke-width="4" opacity=".5">
+        <line x1="150" y1="20" x2="150" y2="38"/><line x1="150" y1="262" x2="150" y2="280"/><line x1="20" y1="150" x2="38" y2="150"/><line x1="262" y1="150" x2="280" y2="150"/></g>
+      <line id="hMin" x1="150" y1="150" x2="150" y2="48" stroke="#C6F432" stroke-width="7" stroke-linecap="round"/>
+      <line id="hHr" x1="150" y1="150" x2="150" y2="85" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="150" r="9" fill="#C6F432"/></svg>
+  </div>
+  <div class="ctr" id="a_t1" style="top:394px;font-size:66px;color:#fff"></div>
+  <div class="ctr" id="a_t1b" style="top:386px;font-size:92px;color:var(--L)"></div>
+  <div class="ctr" id="a_t2a" style="top:112px;font-size:36px;color:#fff;font-weight:700"></div>
+  <div class="ctr" id="a_t2b" style="top:158px;font-size:64px;color:var(--L)"></div>
+  <div id="a_phoneW" class="abs" style="left:155px;top:300px;width:230px;height:480px">
+    <div class="shadow" style="left:20px;right:20px;bottom:-34px;height:30px"></div>
+    <div class="fl" id="a_fl" style="position:absolute;inset:0">
+      <div class="phone" style="inset:0" id="a_phone"><div class="notch"></div>
+        <div class="screen" style="background:linear-gradient(160deg,#3b2a78,#1a1038 70%)">
+          <div class="abs" style="left:0;right:0;top:46px;text-align:center;color:#fff"><div style="font-size:44px;font-weight:700">13:40</div><div style="font-size:11px;opacity:.7;font-weight:500">segunda-feira</div></div>
+          <div id="a_notif" class="abs" style="left:10px;right:10px;top:150px;border-radius:18px;background:rgba(255,255,255,.94);padding:11px 12px;display:flex;gap:10px;align-items:center;opacity:0">
+            <div style="width:34px;height:34px;border-radius:10px;background:var(--L);flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--P);font-size:19px">P</div>
+            <div><div style="font-size:11px;font-weight:800;color:var(--P)">Pulso <span style="font-weight:500;color:#7a7494">· agora</span></div><div style="font-size:11px;font-weight:500;color:#3d3657;line-height:1.25">Bateu a fome? Sua marmita sai em 15 min.</div></div>
+          </div>
+          <div id="a_notif2" class="abs" style="left:10px;right:10px;top:236px;border-radius:18px;background:rgba(255,255,255,.7);padding:11px 12px;opacity:0;font-size:11px;font-weight:500;color:#3d3657">Reunião às 14h · você ainda não almoçou</div>
+        </div></div></div></div>
+</div>
+
+<!-- B : cena 4 (claro) -->
+<div class="scene" id="B" style="background:var(--W);z-index:2">
+  <div class="abs" id="bparts" style="inset:0"></div>
+  <div class="abs" style="left:-80px;top:80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(rgba(198,244,50,.28),transparent 68%)"></div>
+  <div class="abs" id="b_list" style="left:26px;top:350px;width:250px"></div>
+  <div id="b_phoneW" class="abs" style="left:288px;top:232px;width:224px;height:470px">
+    <div class="shadow" style="left:16px;right:16px;bottom:-30px;height:26px"></div>
+    <div class="fl" id="b_fl" style="position:absolute;inset:0">
+      <div class="phone" style="inset:0" id="b_phone"><div class="notch"></div>
+        <div class="screen" id="b_screen">
+          <div class="ui" id="u1"><h4>Cardápio do dia</h4>
+            <div class="row"><div class="dotf" style="background:#f6c177"></div><div style="flex:1"><div class="bar" style="width:80%;margin-bottom:6px"></div><div class="bar" style="width:45%"></div></div></div>
+            <div class="row"><div class="dotf" style="background:#8bd17c"></div><div style="flex:1"><div class="bar" style="width:70%;margin-bottom:6px"></div><div class="bar" style="width:50%"></div></div></div>
+            <div class="row"><div class="dotf" style="background:#e88a8a"></div><div style="flex:1"><div class="bar" style="width:85%;margin-bottom:6px"></div><div class="bar" style="width:40%"></div></div></div></div>
+          <div class="ui" id="u2"><h4>Pronto em</h4>
+            <div style="margin:16px auto 0;width:140px;height:140px;position:relative"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="none" stroke="#e6e3ef" stroke-width="12"/><circle id="ring" cx="70" cy="70" r="60" fill="none" stroke="#6C4DFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 70 70)"/></svg>
+              <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:44px;font-weight:800;color:var(--P);line-height:1">15</div><div style="font-size:12px;font-weight:700;color:#7a7494">minutos</div></div></div></div>
+          <div class="ui" id="u3"><h4>Resumo</h4>
+            <div class="row"><div style="flex:1;font-size:13px;font-weight:700;color:var(--P)">Marmita fit</div><div style="font-size:13px;font-weight:800;color:var(--P)">R$ 24</div></div>
+            <div class="row"><div style="flex:1;font-size:13px;font-weight:700;color:var(--P)">Taxa de entrega</div><div style="font-size:13px;font-weight:800;color:#9a93b0;text-decoration:line-through">R$ 7</div></div>
+            <div class="row" style="background:var(--L)"><div style="flex:1;font-size:13px;font-weight:800;color:var(--P)">Taxa surpresa</div><div style="font-size:14px;font-weight:800;color:var(--P)">R$ 0,00</div></div></div>
+          <div class="ui" id="u4" style="padding:34px 0 70px"><div style="padding:0 14px"><h4>Rastreio ao vivo</h4></div>
+            <div class="abs" style="left:0;right:0;top:64px;bottom:62px;background:#eceaf4;overflow:hidden">
+              <svg width="208" height="330" viewBox="0 0 208 330"><g stroke="#fff" stroke-width="10"><path d="M0 70H208M0 170H208M0 260H208M50 0V330M140 0V330"/></g>
+                <path id="route" d="M40 300V170H140V70" fill="none" stroke="#6C4DFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/>
+                <circle id="mover" cx="40" cy="300" r="9" fill="#C6F432" stroke="#1B1233" stroke-width="3"/><circle cx="140" cy="70" r="11" fill="#1B1233"/></svg></div></div>
+          <div class="btn" id="b_btn">Pedir</div>
+        </div></div></div></div>
+  <div id="cursor" class="abs" style="left:0;top:0;width:34px;height:34px;opacity:0;z-index:20">
+    <svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L15 20l-3 1-2.6-7.6L4 17z" fill="#1B1233" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div id="ripple" class="abs" style="left:384px;top:642px;width:32px;height:32px;border-radius:50%;border:3px solid var(--P2);opacity:0"></div>
+</div>
+
+<!-- C : cena 6 (lima) -->
+<div class="scene" id="C" style="background:var(--L);z-index:3">
+  <div class="abs" style="left:60px;top:300px;width:420px;height:420px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.45),transparent 68%)"></div>
+  <div id="c_inner" class="abs" style="inset:0">
+    <div class="ctr" id="c_t" style="top:366px;color:var(--P);font-size:44px"></div>
+    <div id="chips"></div>
+  </div>
+</div>
+
+<div id="wipe" class="abs" style="inset:-60px;background:var(--L);z-index:10;visibility:hidden;clip-path:polygon(0 0,0 0,0 100%,0 100%)"></div>
+<div id="flash" class="abs" style="inset:0;background:var(--L);z-index:11;opacity:0;visibility:hidden"></div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+const L='#C6F432',P='#1B1233',P2='#6C4DFF';
+const $=s=>document.querySelector(s);
+const EXP='expo.out';
+// ---- helpers ----
+function mk(el,parts,cls){ // parts: [[text,cls]] ; retorna array de spans .ch
+  el.innerHTML='';const chars=[];
+  parts.forEach(([txt,c])=>{
+    txt.split(/(\s+)/).forEach(tok=>{
+      if(!tok)return;
+      if(/^\s+$/.test(tok)){el.appendChild(document.createTextNode(' '));return;}
+      const w=document.createElement('span');w.className='w'+(c?' '+c:'');
+      [...tok].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;w.appendChild(s);chars.push(s);});
+      el.appendChild(w);
+    });
+  });
+  el.classList.add('ln');return chars;
+}
+function wordsOf(el){return [...el.querySelectorAll('.w')];}
+const tl=gsap.timeline({paused:true,defaults:{overwrite:false}});
+function blurIn(targets,t,o={}){ // sobe + desfoca->foca, stagger
+  tl.fromTo(targets,{y:o.y??26,opacity:0,filter:'blur(14px)'},{y:0,opacity:1,filter:'blur(0px)',duration:o.d??.5,ease:EXP,stagger:o.s??.05},t);
+}
+function blurOut(targets,t,o={}){
+  tl.to(targets,{opacity:0,filter:'blur(12px)',y:o.y??-14,duration:o.d??.3,ease:'power2.in',stagger:o.s??0},t);
+}
+function show(id,t){tl.set(id,{visibility:'visible'},t)}
+function hide(id,t){tl.set(id,{visibility:'hidden'},t)}
+
+// ---- partículas de fundo (escuro) ----
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const dust=[];
+['aparts','dparts'].forEach((id,k)=>{const host=document.getElementById(id);
+  for(let i=0;i<22;i++){const d=document.createElement('div');const s=2+rnd(i+k*50)*4;
+    d.style.cssText=`position:absolute;width:${s}px;height:${s}px;border-radius:50%;background:${i%3?'#fff':L};opacity:${.10+rnd(i*3+k)*.18}`;
+    host.appendChild(d);dust.push({d,x:rnd(i+7+k*50)*540,y:rnd(i+13+k*50)*960,sp:6+rnd(i+k)*14,ph:rnd(i+2)*6.28});}});
+
+// ================= CENA 1 (0 – 2.5) =================
+const a1=mk($('#a_t1'),[['Meio-dia,','']]);
+const a1b=mk($('#a_t1b'),[['13h40','']]);
+gsap.set(a1b,{opacity:0});gsap.set(['#a_notif','#a_notif2'],{opacity:0});
+show('#A',0);show('#dparts',0);
+tl.fromTo('#clockW',{opacity:0,scale:.85,filter:'blur(14px)'},{opacity:1,scale:1,filter:'blur(7px)',duration:.9,ease:EXP},0);
+blurIn(a1,.3,{s:.06,d:.55});
+// morph "Meio-dia," -> "13h40"
+tl.to(a1,{opacity:0,filter:'blur(16px)',scale:1.08,duration:.35,ease:'power2.in',stagger:.015},1.25);
+tl.fromTo(a1b,{opacity:0,filter:'blur(16px)',scale:.9,y:10},{opacity:1,filter:'blur(0px)',scale:1,y:0,duration:.45,ease:EXP,stagger:.04},1.3);
+tl.to('#clockW',{opacity:0,filter:'blur(20px)',scale:1.2,duration:.4,ease:'power2.in'},2.15);
+blurOut(a1b,2.2,{d:.3,s:.02});
+
+// ================= CENA 2 (2.5 – 6.4) =================
+const a2a=mk($('#a_t2a'),[['Você ainda não','']]);
+const a2b=mk($('#a_t2b'),[['almoçou.','hl']]);
+gsap.set(a2b,{color:L});
+tl.fromTo('#a_phoneW',{y:760,rotationZ:-4,opacity:1},{y:0,rotationZ:0,duration:.85,ease:EXP},2.75);
+blurIn(wordsOf($('#a_t2a')),3.0,{s:.12,d:.5});
+blurIn(a2b,3.55,{s:.05,d:.6,y:34});
+tl.fromTo('#a_notif',{y:-30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.5,ease:'back.out(2)'},3.95);
+tl.fromTo('#a_notif2',{y:-20,opacity:0},{y:0,opacity:1,duration:.4,ease:EXP},4.55);
+// vibração do celular
+[4.0,4.6].forEach(t=>{tl.to('#a_phone',{x:5,duration:.04,repeat:7,yoyo:true,ease:'none'},t);tl.set('#a_phone',{x:0},t+.34)});
+// saída: blur through
+blurOut(wordsOf($('#a_t2a')),5.55,{d:.3,s:.03});blurOut(a2b,5.55,{d:.3});
+tl.to('#a_phoneW',{y:-40,scale:.94,opacity:0,filter:'blur(14px)',duration:.45,ease:'power2.in'},5.6);
+
+// ================= TRANSIÇÃO 3 (6.0 – 7.0) wipe diagonal =================
+tl.set('#wipe',{visibility:'visible',clipPath:'polygon(0 0,0 0,0 100%,0 100%)'},5.95);
+tl.to('#wipe',{clipPath:'polygon(0 0,125% 0,100% 100%,0 100%)',duration:.42,ease:'power3.inOut'},6.0);
+show('#B',6.42);hide('#A',6.43);
+tl.to('#wipe',{clipPath:'polygon(125% 0,125% 0,100% 100%,100% 100%)',duration:.42,ease:'power3.inOut'},6.45);
+hide('#wipe',6.9);
+
+// ================= CENA 4 (7 – 15) =================
+const items=['Cardápio do dia','Pronto em 15 min','Sem taxa surpresa','Rastreio ao vivo'];
+const bl=$('#b_list');bl.innerHTML='';
+const itemEls=items.map((t,i)=>{const d=document.createElement('div');d.className='abs';d.style.cssText=`left:0;top:${i*74}px;width:260px;display:flex;align-items:center;gap:12px;opacity:0`;
+  d.innerHTML=`<div class="dt" style="width:16px;height:16px;border-radius:50%;background:${P2};flex:none"></div><div class="tx" style="font-weight:800;font-size:20px;color:${P};line-height:1.1;white-space:nowrap">${t}</div>`;bl.appendChild(d);return d;});
+// celular entra (push da direita)
+tl.fromTo('#b_phoneW',{x:380,rotationY:-18,opacity:0,filter:'blur(12px)'},{x:0,rotationY:0,opacity:1,filter:'blur(0px)',duration:.8,ease:EXP},6.55);
+const ids=['#u1','#u2','#u3','#u4'];const cardT=[7.3,8.9,10.5,12.1];
+itemEls.forEach((d,i)=>{
+  tl.fromTo(d,{x:-30,opacity:0,filter:'blur(10px)'},{x:0,opacity:.35,filter:'blur(0px)',duration:.5,ease:EXP},7.1+i*.45);
+  tl.to(d,{opacity:1,x:10,duration:.35,ease:EXP},cardT[i]);
+  tl.to(d.querySelector('.dt'),{scale:1.5,duration:.35,ease:'back.out(3)'},cardT[i]);
+  if(i<3){tl.to(d,{opacity:.35,x:0,duration:.3,ease:'power2.out'},cardT[i+1]-.05);tl.to(d.querySelector('.dt'),{scale:1,duration:.3},cardT[i+1]-.05);}
+  tl.fromTo(ids[i],{opacity:0,x:30,filter:'blur(8px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.45,ease:EXP},cardT[i]);
+  if(i<3)tl.to(ids[i],{opacity:0,x:-30,filter:'blur(8px)',duration:.3,ease:'power2.in'},cardT[i+1]-.05);
+});
+tl.to('#ring',{strokeDashoffset:0,duration:1.1,ease:'power2.out'},8.95);
+tl.to('#route',{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'},12.3);
+// cursor -> botão "Pedir"
+tl.set('#cursor',{x:470,y:830,opacity:0},12.4);
+tl.to('#cursor',{opacity:1,duration:.25},12.5);
+tl.to('#cursor',{x:392,y:650,duration:1.2,ease:'power3.inOut'},12.7);
+tl.to('#cursor',{scale:.82,duration:.1,ease:'power2.in'},14.1);
+tl.to('#cursor',{scale:1,duration:.15},14.2);
+tl.to('#b_btn',{scale:.94,backgroundColor:P2,color:'#fff',duration:.1},14.15);
+tl.fromTo('#ripple',{scale:.4,opacity:.9},{scale:2.6,opacity:0,duration:.5,ease:'power2.out'},14.15);
+tl.to('#b_list',{opacity:0,filter:'blur(10px)',duration:.3,ease:'power2.in'},14.55);
+tl.to('#b_phoneW',{scale:1.15,filter:'blur(10px)',opacity:0,duration:.35,ease:'power2.in'},14.6);
+
+// ================= FLASH 5 (14.9 – 15.4) =================
+tl.set('#flash',{visibility:'visible',opacity:0},14.8);
+tl.to('#flash',{opacity:1,duration:.1,ease:'none'},14.88);
+show('#C',15.0);hide('#B',15.02);
+tl.to('#flash',{opacity:0,duration:.35,ease:'power2.out'},15.12);hide('#flash',15.5);
+
+// ================= CENA 6 (15 – 22) =================
+const c6=mk($('#c_t'),[['Marmita, treino,',''],[' ',''],['boleto…','hl2']]);
+// quebra em 4 linhas manualmente
+const ct=$('#c_t');ct.innerHTML='';
+const lines=[[['Marmita,','']],[['treino,','']],[['boleto…','b']],[['e ainda a janta resolvida.','s']]];
+const cAll=[];
+lines.forEach(([[txt,c]],li)=>{const d=document.createElement('div');d.style.cssText='line-height:1.1;margin-bottom:4px';
+  if(c==='s'){d.style.fontSize='28px';d.style.fontWeight='700';d.style.marginTop='10px'}
+  if(c==='b'){d.style.color=P2;d.style.fontSize='60px'}
+  ct.appendChild(d);const ch=mk(d,[[txt,'']]);d.classList.remove('ln');d.style.whiteSpace='nowrap';cAll.push(ch);});
+ct.style.top='350px';
+const cw=cAll.map((_,i)=>[...ct.children[i].querySelectorAll('.w')]);
+cw.forEach((ws,i)=>blurIn(ws,15.45+i*.28,{s:.1,d:.55,y:30}));
+// sublinhado do "boleto"
+const ul=document.createElement('div');ul.style.cssText=`position:absolute;left:168px;right:168px;height:8px;border-radius:4px;background:${P2};transform-origin:left;transform:scaleX(0);top:176px`;ct.style.position='absolute';ct.appendChild(ul);
+tl.to(ul,{scaleX:1,duration:.5,ease:EXP},16.5);
+// chips 3D flutuantes
+const svgs={
+ fork:'<svg viewBox="0 0 24 24" fill="none" stroke="C" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-2.5 5-2.5 8h2.5v10"/></svg>',
+ dumb:'<svg viewBox="0 0 24 24" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="C"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.800-8 11-8 11z"/></svg>',
+ code:'<svg viewBox="0 0 24 24" fill="none" stroke="C" stroke-width="2.6" stroke-linecap="butt"><path d="M4 5v14M8 5v14M12 5v14M15 5v14M19 5v14"/></svg>',
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>'};
+const chipDefs=[ // x,y,size,blur,bg,icon-color,key,phase
+ [34,96,98,0,P,L,'fork',0],[372,60,128,3,'#fff',P,'dumb',1.2],[430,236,70,0,P,L,'clock',2.1],
+ [56,742,118,4,'#fff',P,'heart',3],[330,758,104,0,P,L,'code',4.2],[214,860,66,1.5,P,L,'bag',5],[420,640,52,5,'#fff',P2,'heart',.7]];
+const chipEls=chipDefs.map(([x,y,s,b,bg,ic,k,ph],i)=>{const d=document.createElement('div');d.className='chip';
+  d.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${bg};opacity:0`;
+  d.innerHTML=svgs[k].replace(/"C"/g,`"${ic}"`).replace(/stroke="C"/g,`stroke="${ic}"`);
+  const wrap=document.createElement('div');wrap.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px`;
+  d.style.left=d.style.top='0';wrap.appendChild(d);$('#chips').appendChild(wrap);
+  return {wrap,d,ph,b,s};});
+chipEls.forEach((c,i)=>{
+  tl.fromTo(c.d,{scale:.1,rotation:-30,opacity:0,filter:'blur(10px)'},{scale:1,rotation:(i%2?10:-9),opacity:1,filter:`blur(${c.b}px)`,duration:.7,ease:'back.out(2.4)'},15.3+i*.12);
+});
+// match-cut: o fundo lima encolhe até a tela do celular da cena 7
+tl.to('#c_inner',{opacity:0,duration:.2,ease:'power2.in'},21.65);
+tl.fromTo('#C',{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:'inset(310px 160px 170px 160px round 30px)',duration:.7,ease:'power3.inOut'},21.85);
+show('#D',21.8);
+
+// ================= CENA 7 (22 – 25) =================
+const d1=mk($('#d_t1'),[['Você só aperta','']]);
+const d2=mk($('#d_t2'),[['pedir.','hl']]);gsap.set(d2,{color:L});
+tl.fromTo('#d_phoneW',{scale:.9,opacity:0},{scale:1,opacity:1,duration:.5,ease:EXP},21.95);
+blurIn(wordsOf($('#d_t1')),22.3,{s:.12,d:.5});
+tl.set('#d_t2',{top:'172px'},0);
+blurIn(d2,22.75,{s:.07,d:.6,y:30});
+tl.set('#C',{visibility:'hidden'},22.62);
+tl.set('#d_screen',{backgroundColor:'#C6F432'},0);
+tl.to('#d_screen',{backgroundColor:'#ffffff',duration:.3},22.55);
+tl.fromTo('#d_ok',{opacity:0,y:10},{opacity:1,y:0,duration:.3,ease:EXP},22.6);
+tl.fromTo('#d_chk',{scale:0},{scale:1,duration:.5,ease:'back.out(3)'},22.7);
+tl.to('#d_prog',{width:'86%',duration:1.8,ease:'power1.inOut'},23.1);
+// confete (posição calculada em tick)
+const conf=[];const cols=[L,'#fff',P2,L,'#ffd166'];
+for(let i=0;i<40;i++){const d=document.createElement('div');d.style.cssText=`position:absolute;width:${6+rnd(i)*6}px;height:${10+rnd(i+9)*8}px;background:${cols[i%5]};opacity:0;border-radius:2px`;$('#dparts').appendChild(d);
+  conf.push({d,x0:270+(rnd(i+3)-.5)*60,vx:(rnd(i+5)-.5)*420,vy:-(260+rnd(i+11)*360),rot:rnd(i+17)*720,t0:22.75+rnd(i+23)*.15});}
+// ================= CENA 8 (25 – 28.5) =================
+tl.to(['#d_t1','#d_t2'],{opacity:0,filter:'blur(14px)',y:-30,duration:.35,ease:'power2.in'},24.7);
+tl.to('#d_phoneW',{opacity:0,scale:.88,filter:'blur(16px)',y:50,duration:.45,ease:'power2.in'},24.8);
+const e1=mk($('#d_t3'),[['Chegou antes','']]);$('#d_t3').style.fontSize='52px';$('#d_t3').style.color='#fff';
+const el2=document.createElement('div');$('#d_t3').appendChild(el2);el2.style.cssText='margin-top:4px';
+const e2=mk(el2,[['da fome.','']]);el2.classList.remove('ln');
+blurIn(wordsOf($('#d_t3')).slice(0,2),25.25,{s:.12,d:.55,y:34});
+blurIn(e2,25.65,{s:.05,d:.55,y:34});
+// "Pede Pulso." inflado 3D
+const f=document.createElement('div');f.className='ctr i3d';f.id='d_t4';f.style.cssText='top:470px;font-size:96px;line-height:1.02';f.innerHTML='Pede<br>Pulso.';$('#cam').appendChild(f);
+tl.set('#d_t3',{top:'290px'},0);
+tl.to('#d_t3',{y:-70,duration:.6,ease:'power3.inOut'},26.3);
+tl.fromTo('#d_t4',{opacity:0,scale:.6,filter:'blur(18px)',y:40},{opacity:1,scale:1,filter:'blur(0px)',y:0,duration:.75,ease:'back.out(2.2)'},26.45);
+tl.fromTo('#cam',{scale:1},{scale:1.06,duration:3.6,ease:'none'},24.9);
+tl.to({}, {duration:.01}, 28.5);
+
+// ---- tick: movimento contínuo calculado pelo tempo ----
+function tick(t){
+  dust.forEach(o=>{const y=((o.y-o.sp*t)%960+960)%960;o.d.style.transform=`translate(${o.x+Math.sin(t*.7+o.ph)*10}px,${y}px)`;});
+  // relógio: ponteiros giram rápido e desaceleram até 13:40
+  const k=Math.min(t,1.3);const ang=360*5*Math.pow(1-Math.max(0,1-k/1.3),2);
+  $('#hMin').setAttribute('transform',`rotate(${ang*1+240} 150 150)`);
+  $('#hHr').setAttribute('transform',`rotate(${ang/12+40} 150 150)`);
+  ['#a_fl','#b_fl','#d_fl'].forEach((s,i)=>{$(s).style.transform=`translateY(${Math.sin(t*1.6+i*1.3)*6}px) rotate(${Math.sin(t*.9+i)*1.2}deg)`;});
+  chipEls.forEach(c=>{const tt=t-15.3;c.wrap.style.transform=`translate(${Math.sin(tt*.9+c.ph)*9}px,${Math.sin(tt*1.3+c.ph*1.7)*12}px)`;});
+  // posição do entregador no mapa (rastreio)
+  const p=Math.max(0,Math.min(1,(t-12.5)/1.6));const route=$('#route');
+  try{const len=route.getTotalLength();const pt=route.getPointAtLength(len*p);$('#mover').setAttribute('cx',pt.x);$('#mover').setAttribute('cy',pt.y);}catch(e){}
+  conf.forEach(c=>{const tt=t-c.t0;if(tt<0||tt>2.6){c.d.style.opacity=0;return;}
+    const x=c.x0+c.vx*tt*(1-tt*.12);const y=470+c.vy*tt+520*tt*tt;
+    c.d.style.opacity=Math.max(0,1-tt/2.6);c.d.style.transform=`translate(${x}px,${y}px) rotate(${c.rot*tt}deg)`;});
+}
+window.seek=t=>{tl.time(t,false);tick(t);};
+window.DUR=28.5;
+seek(0);
+</script></body></html>
