@@ -52,3 +52,15 @@ Baseado no estudo em `referencias/motions-maquina-de-reels/ESTUDO.md` (21 motion
 
 ## Template pronto
 `referencias/motions-maquina-de-reels/teste-pulso/` contém um motion completo (HTML+GSAP, `render.js`, `audio.py`) feito com esta skill. Copie e adapte: textos, cores (`--L`, `--P`, `--P2`) e os tempos da timeline; regere os SFX em `audio.py` com os mesmos tempos. Dicas aprendidas: celular em fundo escuro precisa de borda clara/glow (senão some); lista ao lado do celular ≤20px e <250px de largura; sublinhado de palavra-destaque fica ABAIXO da linha base (nunca cruzando o texto); render ≈1,5 frames/s em 1080x1920 (rode em background).
+
+## Regra de qualidade: ZERO elementos soltos (obrigatória)
+Erro já ocorrido: uma "bolinha roxa" parada no botão do celular (efeito de clique posicionado em coordenadas da tela enquanto o celular flutuava; e `fromTo` aplicando o estado inicial visível desde t=0).
+- Todo efeito (ripple de clique, anel de destaque, badge, caret) é FILHO do elemento a que pertence (dentro do botão/ícone/tela), nunca posicionado em coordenadas globais.
+- Estado inicial de efeitos = opacidade 0 no CSS; ao animar use `fromTo(..., {immediateRender:false})`.
+- Cursor só aparece entre o primeiro e o último toque; remova partículas/poeira decorativas em cenas de UI.
+- Conteúdo que rola sob a barra de status precisa de fundo (gradiente branco) na barra.
+- Texto 3D final: no máximo ~85% da largura; empilhe em 2 linhas se precisar (confira com frame final, nunca corte o ponto/borda).
+- Telas de app: use dados genéricos/fictícios (nada de nome, endereço ou lojas reais do usuário), recrie a UI em HTML em vez de colar a gravação.
+- Antes do render completo: rode a auditoria (`node render.js audit` em `referencias/.../ifood-saas/`) e confira que cada efeito só fica visível nos intervalos esperados; depois veja frames em tamanho real nos momentos de clique/transição.
+- Áudio: registre `C(tipo, tempo)` na própria timeline (cues.json) e gere os SFX a partir dele, para nunca dessincronizar.
+Template com a UI do iFood: `referencias/motions-maquina-de-reels/ifood-saas/`.
