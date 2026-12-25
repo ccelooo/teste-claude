@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cine Aurora</title>
+  <meta name="claude:search" content="Cinema em 3D para escolher poltrona vendo a tela do seu lugar. A pessoa aponta ou toca numa poltrona, senta nela, abre a cortina, assiste a uma animação e faz uma reserva de demonstração. Visual de cinema art déco com veludo vermelho e dourado.">
+  <meta name="description" content="Escolha sua poltrona vendo a sala de cinema em 3D, do seu lugar.">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="overview">
+  <canvas id="stage" aria-label="Sala de cinema em 3D. Use o menu Poltronas para escolher pelo teclado."></canvas>
+  <div id="loading">Acendendo as luzes…</div>
+
+  <header>
+    <div class="brand">
+      <h1>Cine Aurora</h1>
+      <p>cada poltrona, um filme diferente.</p>
+    </div>
+    <button class="season" data-open="program" id="sessionLabel" type="button"></button>
+    <nav aria-label="Principal">
+      <button type="button" data-open="program">Programação</button>
+      <button type="button" data-open="map">Poltronas</button>
+      <button type="button" data-open="booking">Reservar</button>
+    </nav>
+  </header>
+
+  <!-- cartão da poltrona (vista geral) -->
+  <section id="panel" class="frame" aria-live="polite">
+    <p class="zone" id="panelZone">Toque ou aponte para uma poltrona</p>
+    <h2 id="panelSeat">Escolha seu lugar</h2>
+    <dl id="panelInfo" hidden>
+      <div><dt>Lugares</dt><dd id="panelPeople"></dd></div>
+      <div><dt>Vista</dt><dd id="panelView"></dd></div>
+      <div><dt>Preço</dt><dd id="panelPrice"></dd></div>
+    </dl>
+    <button type="button" class="primary" id="sit" hidden>Ver da minha poltrona</button>
+  </section>
+
+  <div id="tag" hidden><strong></strong><span></span></div>
+  <svg id="leader" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+
+  <!-- ingresso (sentado na poltrona) -->
+  <section id="seated" aria-label="Seu ingresso">
+    <article class="ticket">
+      <div class="body">
+        <p class="kicker" id="tKicker"></p>
+        <h2 id="tSeat"></h2>
+        <p class="kicker" id="tZone"></p>
+        <dl>
+          <div><dt>Data</dt><dd id="tDate"></dd></div>
+          <div><dt>Sessão</dt><dd id="tTime"></dd></div>
+          <div><dt>Preço</dt><dd id="tPrice"></dd></div>
+        </dl>
+      </div>
+      <div class="stub">
+        <span>Fila</span>
+        <strong id="tRow"></strong>
+        <span id="tNumber"></span>
+      </div>
+    </article>
+    <div class="actions">
+      <button type="button" class="primary" data-open="booking">Reservar esta poltrona</button>
+      <button type="button" id="changeSeat">Trocar de lugar</button>
+    </div>
+  </section>
+
+  <div id="tools">
+    <button type="button" id="curtainBtn" aria-pressed="false">Abrir a cortina</button>
+    <button type="button" id="closeupBtn" aria-pressed="false">Ver de perto</button>
+    <button type="button" id="soundBtn" aria-pressed="false" hidden>Desligar o som</button>
+  </div>
+
+  <div id="lens" aria-hidden="true"></div>
+  <p id="hint"></p>
+
+  <dialog id="program" class="frame">
+    <h2>Programação</h2>
+    <ul id="sessions"></ul>
+    <button type="button" data-close>Fechar</button>
+  </dialog>
+
+  <dialog id="map" class="frame">
+    <h2>Poltronas</h2>
+    <p class="screenline">Tela</p>
+    <p class="swipe">Arraste para o lado para ver a fileira toda</p>
+    <div id="seatMap"></div>
+    <p class="legend"><i class="free"></i>Livre <i class="vip"></i>VIP <i class="love"></i>Namoradeira <i class="taken"></i>Ocupada</p>
+    <button type="button" data-close>Fechar</button>
+  </dialog>
+
+  <dialog id="booking" class="frame">
+    <h2 id="bTitle">Reservar</h2>
+    <p id="bSummary"></p>
+    <form id="bForm" novalidate>
+      <label>Seu nome<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>WhatsApp ou e-mail<input name="contact" autocomplete="email" maxlength="80" required></label>
+      <p id="bError" role="alert"></p>
+      <button type="submit" class="primary">Confirmar reserva</button>
+    </form>
+    <p class="note" id="bNote"></p>
+    <button type="button" data-close>Fechar</button>
+  </dialog>
+
+  <noscript>Este site precisa de JavaScript.</noscript>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/film.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
